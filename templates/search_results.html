@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Geo Weather Results</title>
+</head>
+<body>
+    <h1>Weather results for {{ continent }}</h1>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    {% if results %}
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Country</th>
+                <th>Capital</th>
+                <th>Temperature (°C)</th>
+                <th>Description</th>
+            </tr>
+            {% for item in results %}
+                <tr>
+                    <td>{{ item.country }}</td>
+                    <td>{{ item.capital }}</td>
+                    <td>
+                        {% if item.temperature is not None %}
+                            {{ item.temperature }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>{{ item.description }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No results.</p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'continent_form' %}">Search again</a> |
+        <a href="{% url 'history' %}">View search history</a>
+    </p>
+</body>
+</html>

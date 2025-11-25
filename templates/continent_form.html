@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Geo Weather Adventure</title>
+</head>
+<body>
+    <h1>Geo Weather Adventure</h1>
+
+    <form method="post" action="{% url 'search_countries' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Get random countries &amp; weather</button>
+    </form>
+
+    <p>
+        <a href="{% url 'history' %}">View search history</a>
+    </p>
+
+    <p>API key loaded? {{ has_api_key }}</p>
+</body>
+</html>
+
